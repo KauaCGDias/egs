@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Interativo - Engenharia de Software</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+    h1 { text-align: center; color: #333; }
+    .quiz-container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .question { margin-bottom: 15px; }
+    .answers label { display: block; margin-bottom: 5px; cursor: pointer; }
+    button { padding: 10px 20px; margin-top: 20px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 5px; }
+    button:hover { background-color: #45a049; }
+    .result { margin-top: 20px; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Quiz Interativo - Engenharia de Software</h1>
+  <div class="quiz-container" id="quiz"></div>
+  <button id="submit">Finalizar Quiz</button>
+  <div class="result" id="result"></div>
+
+  <script>
+    const quizData = [
+      {question: "1. Nos anos 60, os projetos de software começaram a falhar constantemente: atrasos eram comuns, os custos ultrapassavam os orçamentos e os sistemas entregues apresentavam erros graves. Esse fenômeno foi chamado de 'crise do software'. Para resolver o problema, a OTAN criou em 1967 um termo específico para organizar o desenvolvimento. Esse termo foi:", options: ["Programação Estruturada", "Engenharia de Software", "Ciência da Informação", "Computação Distribuída"], correct: 1},
+      {question: "2. Imagine que uma empresa de aviação encomendou um sistema de controle de voos nos anos 70. Como não havia metodologia estruturada, o software apresentou falhas críticas, colocando em risco vidas humanas. Esse caso representa:", options: ["O sucesso das metodologias ágeis", "A crise do software", "A aplicação correta do modelo cascata", "A consolidação da computação em nuvem"], correct: 1},
+      {question: "3. A Engenharia de Software surgiu como resposta a falhas nos processos de desenvolvimento. Seu objetivo principal foi:", options: ["Tornar os softwares mais rápidos, sem considerar confiabilidade", "Aplicar práticas de Engenharia para garantir qualidade, prazos e custos adequados", "Substituir totalmente os programadores por máquinas", "Diminuir a participação do cliente no desenvolvimento"], correct: 1},
+      {question: "4. Em qual ano a expressão 'Engenharia de Software' foi usada pela primeira vez em uma conferência internacional?", options: ["1955", "1967", "1975", "2001"], correct: 1},
+      {question: "5. A crise do software revelou diversos problemas graves para empresas e governos. Entre os principais problemas estavam:", options: ["Sistemas confiáveis mas caros demais", "Pouca demanda de mercado por softwares", "Erros frequentes, atrasos e retrabalho pela ausência de metodologia", "Exclusiva falta de programadores qualificados"], correct: 2},
+      {question: "6. A Engenharia de Software é uma disciplina que faz parte da Engenharia e da Ciência da Computação. Ela é definida como:", options: ["O estudo da criação de hardware integrado a computadores pessoais", "A disciplina que organiza processos de desenvolvimento de software visando qualidade, confiabilidade e manutenção facilitada", "Uma metodologia de improviso para agilizar programação", "O ramo exclusivo do design de interfaces gráficas"], correct: 1},
+      {question: "7. Imagine que você é gestor de TI de um hospital que precisa de um sistema de prontuários eletrônicos. Para garantir confiabilidade nos cálculos e segurança dos dados, a melhor justificativa para contratar engenheiros de software seria:", options: ["Programam mais rápido que outros profissionais", "Garantem organização, planejamento e metodologias que aumentam a qualidade e a segurança do software", "Eliminam a necessidade de requisitos definidos pelo cliente", "Trabalham sem precisar de documentação"], correct: 1},
+      {question: "8. O objetivo central da Engenharia de Software é:", options: ["Desenvolver softwares confiáveis, de qualidade, dentro de prazos e custos previstos", "Criar programas sem documentação, priorizando rapidez", "Evitar testes para reduzir o tempo de entrega", "Focar apenas em estética do software"], correct: 0},
+      {question: "9. Quando a Engenharia de Software fala em 'qualidade', refere-se a:", options: ["Exclusivamente a ausência de erros de programação", "A entrega de software que funcione corretamente e atenda às necessidades do cliente", "A adoção obrigatória de linguagens modernas", "A beleza das interfaces gráficas, independentemente da função"], correct: 1},
+      {question: "10. Imagine que uma empresa desenvolveu um software de controle de estoque sem aplicar práticas de Engenharia de Software. Após alguns meses, percebeu que corrigir falhas era caro e demorado, já que não havia documentação organizada. Esse caso mostra que um dos objetivos da Engenharia de Software é:", options: ["Reduzir custos de manutenção por meio de estruturação e documentação adequadas", "Tornar o sistema mais complexo para gerar mais lucro", "Substituir a programação estruturada por improviso", "Aumentar os prazos de entrega deliberadamente"], correct: 0},
+      {question: "11. Uma das principais características da Engenharia de Software é:", options: ["O planejamento estruturado de pessoas, tarefas e cronogramas para garantir organização", "A improvisação das etapas, evitando prazos fixos", "A ausência de comunicação entre equipes", "A eliminação da fase de testes"], correct: 0},
+      {question: "12. Entre as metodologias de processo adotadas pela Engenharia de Software ao longo do tempo, estão:", options: ["Ciclo em cascata, modelo incremental, espiral e métodos ágeis", "Apenas programação em Assembly e Fortran", "Exclusivamente prototipagem rápida", "Processos sem documentação"], correct: 0},
+      {question: "13. Uma equipe realiza reuniões periódicas, documenta as etapas e mantém comunicação constante com o cliente. Esse exemplo demonstra:", options: ["O isolamento da equipe de desenvolvimento", "O trabalho colaborativo e a comunicação clara, características da Engenharia de Software", "A ausência de metodologias formais", "O foco exclusivo na programação"], correct: 1},
+      {question: "14. Para uma equipe distribuída em diferentes países e fusos horários, a escolha do processo de desenvolvimento influencia diretamente o trabalho diário. Nesse caso, a equipe pode optar por:", options: ["Métodos ágeis, que priorizam entregas rápidas e comunicação constante", "O modelo cascata, que não permite revisões", "Um modelo sem documentação", "Um processo que ignore requisitos do cliente"], correct: 0},
+      {question: "15. Ao longo da história, a Engenharia de Software incorporou diferentes paradigmas de programação. Entre os mais importantes estão:", options: ["Estruturado e orientado a objetos", "Estatístico e algébrico", "Físico-químico e biológico", "Visual e auditivo"], correct: 0},
+      {question: "16. Uma empresa começou a adotar metodologias de Engenharia de Software. Em pouco tempo, observou maior confiabilidade, menos retrabalho e redução nos custos de manutenção. Esse cenário mostra:", options: ["As vantagens da Engenharia de Software", "As desvantagens da Engenharia de Software", "O fracasso da disciplina", "A ausência de planejamento"], correct: 0},
+      {question: "17. Qual das opções abaixo não é uma vantagem da aplicação da Engenharia de Software?", options: ["Melhoria na qualidade dos sistemas entregues", "Melhor comunicação entre equipe e cliente", "Redução de retrabalho e custos de manutenção", "Eliminação da necessidade de requisitos do cliente"], correct: 3},
+      {question: "18. Uma vantagem da Engenharia de Software é:", options: ["Sistemas mais confiáveis e alinhados às necessidades do cliente", "Reduzir custos eliminando testes", "Aumentar a burocracia sem necessidade", "Eliminar a comunicação com o cliente"], correct: 0},
+      {question: "19. Entre as desvantagens ou desafios da Engenharia de Software, pode-se citar:", options: ["A necessidade de disciplina e adaptação da equipe a processos formais", "A eliminação da necessidade de documentação", "A facilidade de aprendizado imediato sem treinamento", "A redução de custos iniciais em qualquer contexto"], correct: 0},
+      {question: "20. Imagine uma equipe que resiste à adoção de metodologias formais, alegando burocracia e dificuldade de adaptação. Esse caso representa:", options: ["Uma vantagem da Engenharia de Software", "Uma desvantagem ou desafio da Engenharia de Software", "A aplicação bem-sucedida da disciplina", "A falta de tecnologia no mercado"], correct: 1},
+      {question: "21. A análise de requisitos, uma das áreas da Engenharia de Software, tem como principal objetivo:", options: ["Levantar e definir de forma clara as necessidades do cliente", "Criar códigos sem planejamento prévio", "Substituir a fase de testes", "Desenvolver apenas a interface gráfica"], correct: 0},
+      {question: "22. Uma equipe utiliza diagramas de fluxo de dados (DFD) para representar a movimentação de informações dentro de um sistema. Esse exemplo pertence a qual área?", options: ["Desenvolvimento de hardware", "Modelagem de sistemas", "Gestão financeira", "Redes de computadores"], correct: 1},
+      {question: "23. A fase de testes e validação serve para:", options: ["Garantir a qualidade e a confiabilidade do software antes da entrega ao cliente", "Aumentar os prazos do projeto", "Substituir a análise de requisitos", "Criar apenas a interface do usuário"], correct: 0},
+      {question: "24. Durante a manutenção de um software de saúde, um erro crítico foi detectado. Graças à documentação bem organizada, a equipe corrigiu rapidamente a falha. Esse exemplo mostra a importância da área de:", options: ["Engenharia civil", "Implantação e manutenção", "Hardware e microprocessadores", "Estatística aplicada"], correct: 1},
+      {question: "25. A gestão de projetos de software preocupa-se principalmente com:", options: ["O controle de prazos, custos, riscos e recursos de um projeto", "A substituição de linguagens antigas por novas", "O design gráfico de interfaces", "A construção de processadores mais rápidos"], correct: 0},
+      {question: "26. Em 2001, foi lançado o Manifesto Ágil, que valorizava interações humanas, feedback rápido e adaptação a mudanças. Esse manifesto deu origem a:", options: ["Engenharia de Hardware", "Metodologias Ágeis, como Scrum e XP", "Programação Estruturada", "Engenharia Civil"], correct: 1},
+      {question: "27. Uma das premissas das metodologias ágeis é:", options: ["Valorização da colaboração com o cliente acima da negociação rígida de contratos", "Reduzir a comunicação entre equipes", "Entregar software apenas no fim do projeto", "Eliminar testes para ganhar tempo"], correct: 0},
+      {question: "28. Uma startup precisa desenvolver rapidamente um aplicativo, ajustando-se constantemente às mudanças do mercado. A área da Engenharia de Software mais indicada é:", options: ["Metodologias Ágeis", "Ciclo em cascata tradicional", "Programação em Assembly", "Desenvolvimento sem requisitos"], correct: 0},
+      {question: "29. A modelagem de sistemas, por meio de diagramas, oferece como vantagem:", options: ["Facilitar a comunicação entre clientes (mesmo leigos) e equipe técnica", "Aumentar a complexidade desnecessária", "Substituir totalmente a documentação", "Eliminar a necessidade de testes"], correct: 0},
+      {question: "30. Uma empresa multinacional possui equipes em diferentes países. Para manter qualidade e organização, a combinação mais adequada de práticas seria:", options: ["Análise de requisitos, metodologias ágeis e gestão de projetos", "Apenas programação improvisada", "Engenharia Civil e Elétrica", "Uso de hardware avançado sem documentação"], correct: 0}
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+    const resultContainer = document.getElementById('result');
+    const submitButton = document.getElementById('submit');
+
+    function loadQuiz() {
+      quizContainer.innerHTML = '';
+      quizData.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.classList.add('question');
+        questionDiv.innerHTML = `<strong>${q.question}</strong>`;
+        const answersDiv = document.createElement('div');
+        answersDiv.classList.add('answers');
+        q.options.forEach((option, i) => {
+          answersDiv.innerHTML += `
+            <label>
+              <input type="radio" name="q${index}" value="${i}">
+              ${option}
+            </label>
+          `;
+        });
+        questionDiv.appendChild(answersDiv);
+        quizContainer.appendChild(questionDiv);
+      });
+    }
+
+    function showResult() {
+      let score = 0;
+      resultContainer.innerHTML = '<h2>Gabarito e Resultado</h2>';
+      quizData.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const answerIndex = selected ? parseInt(selected.value) : -1;
+        const isCorrect = answerIndex === q.correct;
+        if (isCorrect) score++;
+        resultContainer.innerHTML += `
+          <p><strong>${q.question}</strong><br>
+          Sua resposta: ${answerIndex >= 0 ? q.options[answerIndex] : '<em>Não respondeu</em>'} - 
+          <span class="${isCorrect ? 'correct' : 'incorrect'}">
+          ${isCorrect ? 'Correta' : 'Errada, correta: ' + q.options[q.correct]}
+          </span></p>
+        `;
+      });
+      resultContainer.innerHTML += `<h3>Pontuação: ${score} / ${quizData.length}</h3>`;
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    submitButton.addEventListener('click', showResult);
+    loadQuiz();
+  </script>
+</body>
+</html>
